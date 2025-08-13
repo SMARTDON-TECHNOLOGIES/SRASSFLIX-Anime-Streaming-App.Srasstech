@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title> SRASSFLIX Streaming App UI</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap');
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #1e1e24;
+    font-family: 'Indie Flower', cursive;
+    color: #e1e1e1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  
+
+  background: linear-gradient(to right, #b9b9b9, #1f2020);
+  height: 100vh;
+  }
+  .container {
+   
+    margin: 0 auto;
+    padding: 12px 15px 70px;
+  }
+
+  /* Search bar */
+  .search-container {
+    margin-bottom: 15px;
+  }
+  .search-container input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #3c3b43;
+    color: #eee;
+    font-family: 'Indie Flower', cursive;
+    font-size: 16px;
+    outline: none;
+    
+  }
+  .search-container input::placeholder {
+    color: #bbb;
+  }
+
+  /* Nav Tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 150px;
+    margin-bottom: 18px;
+    font-weight: 700;
+    margin-left: 90px;
+    
+  }
+  .nav-tabs span {
+    cursor: pointer;
+    position: relative;
+    color: #ccc;
+    
+  }
+
+  .nav-tabs span a {
+  text-decoration: none;
+  color: white;
+  }
+
+    .nav-tabs span a:hover {
+  text-decoration: none;
+  color: #0072ff;
+  }
+
+  a:hover{
+color: #0072ff;
+  }
+
+  .nav-tabs span.active,
+  .nav-tabs span:hover {
+    color: #0072ff;
+  }
+  .nav-tabs span.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #0072ff;
+    border-radius: 2px;
+  }
+
+  /* Trending carousel */
+  .carousel {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-behavior: smooth;
+  }
+  .carousel::-webkit-scrollbar {
+    display: none;
+  }
+  .card {
+    flex: 0 0 70%;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 12px rgb(0 0 0 / 0.8);
+  }
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+  .card .title {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #eee;
+    text-shadow: 0 0 5px #000;
+  }
+  .card .btn-download {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    color: #fff;
+    border-radius: 5px;
+    padding: 6px 14px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .card .btn-download svg {
+    margin-right: 6px;
+    stroke: #fff;
+    stroke-width: 2;
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Sections */
+  section {
+    margin-top: 24px;
+  }
+  section h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: #f5f3f3;
+    font-weight: 700;
+  }
+  .section-subtitle {
+    font-size: 14px;
+    color: #aaa;
+    float: right;
+    cursor: pointer;
+  }
+
+  /* Games horizontal list */
+  .games-list {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .games-list::-webkit-scrollbar {
+    display: none;
+  }
+  .game-item {
+    flex: 0 0 90px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .game-item img {
+    width: 200px;
+    height: 200px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 0 10px rgb(0 0 0 / 0.6);
+  }
+  .game-item p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #ddd;
+  }
+
+  /* Movie grid */
+  .movies-grid {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .movies-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .movie-item {
+    flex: 0 0 110px;
+    cursor: pointer;
+    position: relative;
+  }
+  .movie-item img {
+    width: 210px;
+    height: 260px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 0 12px rgb(0 0 0 / 0.7);
+  }
+  .movie-item .rating {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: #000b;
+    padding: 3px 7px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffe066;
+  }
+  .movie-item p {
+    margin-top: 6px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  /* Check full list button */
+  .btn-full-list {
+    display: block;
+    width: 100%;
+    margin: 20px auto 0;
+    text-align: center;
+    background: #333;
+    border-radius: 24px;
+    padding: 10px 0;
+    color: #ccc;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.3s ease;
+  }
+  .btn-full-list:hover {
+    background: #555;
+    color: #fff;
+  }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: #27272f;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #444;
+  }
+  .bottom-nav .nav-item {
+    color: #888;
+    font-size: 12px;
+    text-align: center;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .bottom-nav .nav-item.active {
+    color: #0072ff;
+  }
+  .bottom-nav .nav-item svg {
+    display: block;
+    margin: 0 auto 4px;
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+  }
+   a {
+  text-decoration: none;
+  color: white;
+   stroke: #fff;
+}
+/*Footer*/
+.footer{
+  background-color: #1a1a1a;
+  color: #aaa;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 13px;
+  border: 1px solid #adabab;
+  margin-top: 20px;
+  border-radius: 8px;
+ justify-content: center;
+ align-items: center;
+}
+
+.footer-links{
+  margin-top: 8px;
+}
+
+.footer-links a{
+  color: #00bfff;
+  margin: 0 12px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-links a:hover{
+  color: #fff;
+  text-decoration: underline;
+}
+
+.social-icons a{
+color: #ccc;
+margin: 0 10px;
+font-size: 20px;
+transition: color 0.3s;
+}
+
+.social-icons a:hover{
+  color: #00acee;
+}
+
+.social-icons a img{
+  width: 30px;
+}
+ img:hover{
+  transform: scaleX(1.1) ;
+}
+
+.img2{
+
+width: 200px;
+margin-top: -40px;
+margin-bottom: -40px;
+}
+
+
+  .logo{
+    color:  #0072ff;
+    text-shadow: cornsilk;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-weight: 1500px;
+  }
+ @media (max-width: 768px) {
+  /* Games horizontal list */
+  .games-list {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .games-list::-webkit-scrollbar {
+    display: none;
+  }
+  .game-item {
+    flex: 0 0 90px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .game-item img {
+    width: 90px;
+    height: 90px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 0 10px rgb(0 0 0 / 0.6);
+  }
+  .game-item p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #ddd;
+  }
+
+.img2{
+
+width: 150px;
+margin-top: -30px;
+margin-bottom: -30px;
+}
+
+  /* Movie grid */
+  .movies-grid {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .movies-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .movie-item {
+    flex: 0 0 110px;
+    cursor: pointer;
+    position: relative;
+  }
+  .movie-item img {
+    width: 110px;
+    height: 160px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 0 12px rgb(0 0 0 / 0.7);
+  }
+  .movie-item .rating {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: #000b;
+    padding: 3px 7px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffe066;
+  }
+  .movie-item p {
+    margin-top: 6px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+   /* Nav Tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 4%;
+    margin-bottom: 18px;
+    font-weight: 700;
+   margin-left: 0px;
+    align-items: center;
+    justify-content: center;
+    font-size: 65%;
+  }
+  .nav-tabs span {
+    cursor: pointer;
+    position: relative;
+    color: #ccc;
+  }
+  .nav-tabs span a {
+  text-decoration: none;
+  color: white;
+  
+  }
+  .nav-tabs span.active,
+  .nav-tabs span:hover {
+    color: #fff;
+  }
+  .nav-tabs span.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #0072ff;
+    border-radius: 2px;
+  }
+
+
+  /* Check full list button */
+  .btn-full-list {
+    display: block;
+    width: 100%;
+    margin: 20px auto 0;
+    text-align: center;
+    background: #333;
+    border-radius: 24px;
+    padding: 10px 0;
+    color: #ccc;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.3s ease;
+  }
+  .btn-full-list:hover {
+    background: #555;
+    color: #fff;
+  }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: #27272f;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #444;
+  }
+  .bottom-nav .nav-item {
+    color: #888;
+    font-size: 12px;
+    text-align: center;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .bottom-nav .nav-item.active {
+    color: #0072ff;
+  }
+  .bottom-nav .nav-item svg {
+    display: block;
+    margin: 0 auto 4px;
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+  }
+
+ }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+<!--Logo-->
+
+        <h1 class="logo">$RA$$FL!X&trade;</h1>
+   
+  <!-- Search Bar -->
+  <div class="search-container">
+    <input type="search" placeholder="Search Here...." />
+  </div>
+
+  <!-- Nav Tabs -->
+  <nav class="nav-tabs">
+    <span class="active" ><a href=""  >Trending</a></span>
+    <span><a href="Latest.html">Latest</a></span>
+    <span><a href="">TV/Series</a></span>
+    <span><a href="">Movies</a></span>
+    <span><a href="">Genres</a></span>
+    <span><a href="">News</a></span>
+  </nav>
+
+  <!-- Trending Carousel -->
+  <section aria-label="Trending">
+    <div class="carousel">
+      <div class="card">
+        <img src="a.jpeg" alt="Chief of War" />
+        <div class="title">Chief of War</div>
+        <div class="btn-download" title="Free Download">
+          <svg viewBox="0 0 24 24"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 17h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Free Download
+        </div>
+      </div>
+      <div class="card">
+        <img src="d.jpg" alt="28 Years Later" />
+        <div class="title">28 Years Later</div>
+        <div class="btn-download" title="Free Download">
+          <svg viewBox="0 0 24 24"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 17h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Free Download
+        </div>
+      </div>
+<div class="card">
+        <img src="e.jpg" alt="Chief of War" />
+        <div class="title">Chief of War</div>
+        <div class="btn-download" title="Free Download">
+          <svg viewBox="0 0 24 24"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 17h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Free Download
+        </div>
+      </div>
+      <div class="card">
+        <img src="b.jpg" alt="Chief of War" />
+        <div class="title">Chief of War</div>
+        <div class="btn-download" title="Free Download">
+          <svg viewBox="0 0 24 24"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 17h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Free Download
+        </div>
+      </div>
+      <div class="card">
+        <img src="c.jpg" alt="Chief of War" />
+        <div class="title">Chief of War</div>
+        <div class="btn-download" title="Free Download">
+          <svg viewBox="0 0 24 24"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 17h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Free Download
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Must-Play Games -->
+  <section aria-label="Must-Play Games">
+    <h2>
+      Must-Play Games
+      <span class="section-subtitle" onclick="alert('Go to Game Center')">Game Center &rarr;</span>
+    </h2>
+    <div class="games-list">
+      <div class="game-item">
+        <img src="a.jpeg" alt="Blocky Universe Pro" />
+        <p>Blocky Universe Pro</p>
+      </div>
+      <div class="game-item">
+        <img src="e.jpg" alt="Money Collector Run" />
+        <p>Money Collector Run</p>
+      </div>
+      <div class="game-item">
+        <img src="d.jpg" alt="Drifting 2026" />
+        <p>Drifting 2026</p>
+      </div>
+      <div class="game-item">
+        <img src="b.jpg" alt="Second Childhood" />
+        <p>Second Childhood</p>
+      </div>
+      <div class="game-item">
+        <img src="c.jpg" alt="Second Childhood" />
+        <p>Second Childhood</p>
+      </div>
+      <div class="game-item">
+        <img src="a.jpeg" alt="Second Childhood" />
+        <p>Second Childhood</p>
+      </div>
+      <div class="game-item">
+        <img src="a.jpeg" alt="Second Childhood" />
+        <p>Second Childhood</p>
+      </div>
+    </div>
+    
+  </section>
+
+  <!-- Popular Movies -->
+  <section aria-label="Popular Movies">
+    <h2>2024 Popular Movies</h2>
+    <div class="movies-grid">
+      <div class="movie-item">
+        <img src="b.jpg" alt="The Pickup" />
+        <div class="rating">6.9</div>
+        <p>The Pickup</p>
+      </div>
+      <div class="movie-item">
+        <img src="a.jpeg" alt="Jurassic World: Rebellion" />
+        <div class="rating">6.2</div>
+        <p>Jurassic World: Rebi...</p>
+      </div>
+      <div class="movie-item">
+        <img src="c.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="d.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="e.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="i.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="f.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="h.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="g.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+    </div>
+<button class="btn-full-list">Check Full List</button>
+  </section>
+
+  <!-- Western TV Shows (partial example) -->
+  <section aria-label="Western TV Shows">
+    <h2><span style="background:#eb5345; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 14px; vertical-align: middle;">TV Show</span> Western TV Shows</h2>
+    <div class="movies-grid">
+      <div class="movie-item">
+        <img src="b.jpg" alt="The Pickup" />
+        <div class="rating">6.9</div>
+        <p>The Pickup</p>
+      </div>
+      <div class="movie-item">
+        <img src="a.jpeg" alt="Jurassic World: Rebellion" />
+        <div class="rating">6.2</div>
+        <p>Jurassic World: Rebi...</p>
+      </div>
+      <div class="movie-item">
+        <img src="c.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="d.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="e.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="i.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="f.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="h.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="g.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+    </div>
+  </section>
+<button class="btn-full-list">Check Full List</button>
+
+
+<!-- Western TV Shows (partial example) -->
+  <section aria-label="Western TV Shows">
+    <h2><span style="background:#5e2ad8; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 14px; vertical-align: middle;">For You</span> Made in Africa </h2>
+    <div class="movies-grid">
+      <div class="movie-item">
+        <img src="b.jpg" alt="The Pickup" />
+        <div class="rating">6.9</div>
+        <p>The Pickup</p>
+      </div>
+      <div class="movie-item">
+        <img src="a.jpeg" alt="Jurassic World: Rebellion" />
+        <div class="rating">6.2</div>
+        <p>Jurassic World: Rebi...</p>
+      </div>
+      <div class="movie-item">
+        <img src="c.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="d.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="e.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="i.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="f.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="h.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="g.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div> 
+     
+    </div>
+  </section>
+<button class="btn-full-list">Check Full List</button>
+
+
+<!-- Western TV Shows (partial example) -->
+  <section aria-label="Western TV Shows">
+    <h2><span style="background:#51d11e; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 14px; vertical-align: middle;">TV Show</span> Hot K-Drama</h2>
+    <div class="movies-grid">
+ <div class="movie-item">
+        <img src="b.jpg" alt="The Pickup" />
+        <div class="rating">6.9</div>
+        <p>The Pickup</p>
+      </div>
+      <div class="movie-item">
+        <img src="a.jpeg" alt="Jurassic World: Rebellion" />
+        <div class="rating">6.2</div>
+        <p>Jurassic World: Rebi...</p>
+      </div>
+      <div class="movie-item">
+        <img src="c.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="d.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="e.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="i.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="f.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="h.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="g.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+    </div>
+  </section>
+<button class="btn-full-list">Check Full List</button>
+
+
+<!-- Western TV Shows (partial example) -->
+  <section aria-label="Western TV Shows">
+    <h2><span style="background:#eb5345; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 14px; vertical-align: middle;">Movie</span> Lastest Nollywood Movies</h2>
+    <div class="movies-grid">
+      <div class="movie-item">
+        <img src="b.jpg" alt="The Pickup" />
+        <div class="rating">6.9</div>
+        <p>The Pickup</p>
+      </div>
+      <div class="movie-item">
+        <img src="a.jpeg" alt="Jurassic World: Rebellion" />
+        <div class="rating">6.2</div>
+        <p>Jurassic World: Rebi...</p>
+      </div>
+      <div class="movie-item">
+        <img src="c.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="d.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="e.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="i.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="f.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="h.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="g.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+        
+    </div>
+  </section>
+<button class="btn-full-list">Check Full List</button>
+
+
+<!-- Western TV Shows (partial example) -->
+  <section aria-label="Western TV Shows">
+    <h2><span style="background:#5e2ad8; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 14px; vertical-align: middle;">Movie</span>Animated Films</h2>
+    <div class="movies-grid">
+       <div class="movie-item">
+        <img src="b.jpg" alt="The Pickup" />
+        <div class="rating">6.9</div>
+        <p>The Pickup</p>
+      </div>
+      <div class="movie-item">
+        <img src="a.jpeg" alt="Jurassic World: Rebellion" />
+        <div class="rating">6.2</div>
+        <p>Jurassic World: Rebi...</p>
+      </div>
+      <div class="movie-item">
+        <img src="c.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="d.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="e.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="i.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="f.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="h.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="g.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+    </div>
+  </section>
+<button class="btn-full-list">Check Full List</button>
+
+
+<!-- Western TV Shows (partial example) -->
+  <section aria-label="Western TV Shows">
+    <h2><span style="background:#51d11e; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 14px; vertical-align: middle;">Movies</span> Hot Action Movies</h2>
+    <div class="movies-grid">
+ <div class="movie-item">
+        <img src="b.jpg" alt="The Pickup" />
+        <div class="rating">6.9</div>
+        <p>The Pickup</p>
+      </div>
+      <div class="movie-item">
+        <img src="a.jpeg" alt="Jurassic World: Rebellion" />
+        <div class="rating">6.2</div>
+        <p>Jurassic World: Rebi...</p>
+      </div>
+      <div class="movie-item">
+        <img src="c.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="d.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="e.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="i.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="f.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="h.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+      <div class="movie-item">
+        <img src="g.jpg" alt="Together" />
+        <div class="rating">6.1</div>
+        <p>Together</p>
+      </div>
+        
+    </div>
+    <button class="btn-full-list">Check Full List</button>
+  </section>
+
+<!--Footer-->
+<footer class="footer"><p>&copy; 2025 SRASSFLIX. All Rights Reserved.</p>
+<img class="img2" src="logo (2).png" alt="">
+<div class="social-icons">
+  <a href="http://facebook.com"><img src="facebook.png" alt=""></a>
+ <a href="http://facebook.com"><img src="twitter.png" alt=""></a>
+  <a href="http://facebook.com"><img src="instagram.png" alt=""></a>
+   <a href="http://facebook.com"><img src="linkedin.png" alt=""></a>
+</div>
+
+<div class="footer-links" >
+  <a href="">Privacy</a>
+    <a href=""> Contact</a>
+  <a href="">About</a>
+      <a href="">Blog</a>
+</div>
+</footer>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" role="navigation" aria-label="Bottom Navigation">
+  <div class="nav-item active" aria-current="page">
+   <a href="index.html"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l7-7 7 7v8a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2z" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    Home
+  </div>
+  <div class="nav-item">
+<a href="">    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    ShortTV</a>
+  </div>
+  <div class="nav-item">
+<a href="http://">    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 17h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Downloads</a>
+  </div>
+  <div class="nav-item">
+    <a href="http://"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 20v-1a4 4 0 0 1 8 0v1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Me</a>
+  </div>
+</nav>
+
+</body>
+</html>
